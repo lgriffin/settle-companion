@@ -40,9 +40,3 @@ is not referenced by at least one unit test or one scenario.
 - Requirement: The ingestion service shall keep every transaction of a complete report, in the order the provider sent them.
 - Source: Constraint C-01 ("No transaction is ever discarded"); Chapter 8, Listing 8.2.
 - Owner: Elena
-
-### REQ-ING-007
-- Pattern: Unwanted behavior
-- Requirement: If a payout amount or a transaction amount has no currency code or is not a whole number of minor units, then the ingestion service shall refuse the payout and raise an error that names the payout.
-- Source: Chapter 8, Section 8.3 (`normalizePayout()` is the one place a missing currency is detected and refused); Chapter 9, opening (the defect that filled a missing currency in from the payout).
-- Owner: Elena

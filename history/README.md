@@ -10,7 +10,6 @@ tests derived from the requirement.
 | `first-slice/` | Chapter 1, Listing 1.1 | `handler.ts` is the ingestion handler exactly as the agent generated it on Tuesday, February 3, 2026. It fetches one page, stores it, and never reads `hasMore`. The live path it names, `services/ingestion/handler.ts`, now holds the April 2026 rebuild. |
 | `stop-sketch/` | Chapter 2, Listing 2.1 | `handler.ts` is Sarah's sketch of Friday, February 13, 2026, unchanged: the same handler rewritten so that it stops instead of saving a partial report. It was never switched on. The April rebuild at `services/ingestion/handler.ts` fetches pages the same way and stores a `CompleteReport` (Listing 8.2) through the store's one write. |
 | `hundred-stories/` | Chapter 4, Section 4.1 | `stories.md` is the set of one hundred user stories the requirements agent drafted from a single sentence. Its `README.md` lists the 22 Marcus marked as valuable and what is wrong with the set. It holds text, not code. |
-| `mirror-test/` | Chapter 8, Listing 8.1 | `fees.ts` is the fee calculation that rounds down, and `fees.test.ts` is the generated test that asserts 57 because the function returned 57. The listing shows both files in one block; here they are two files. The corrected function is `services/matching/fees.ts`. |
 
 `stop-sketch/` is not an exhibit of a failure, so it has no command of its own.
 Its three tests pass:
@@ -23,10 +22,9 @@ npx vitest run --config history/vitest.config.ts history/stop-sketch
 
 ```
 npm run first-slice
-npm run mirror-test
 ```
 
-Each command runs two kinds of test and prints them side by side:
+The command runs two kinds of test and prints them side by side:
 
 - `*.test.ts`: tests generated from the code. They all pass.
 - `*.requirement.test.ts`: tests derived from a written requirement. They fail.
@@ -53,7 +51,4 @@ someone "fixes" the handler in this folder.
   always sends one complete page, and expected values that restate the code.
 - `first-slice/handler.requirement.test.ts` holds one test for REQ-ING-003 and
   one for REQ-ING-001.
-- `mirror-test/fees.ts` and `mirror-test/fees.test.ts` are the two halves of
-  Listing 8.1, which shows both files in one block.
-- `mirror-test/fees.requirement.test.ts` holds one test for REQ-MAT-010.
 - `vitest.config.ts` is the test runner configuration for this folder.

@@ -2,7 +2,6 @@
 // Runs one exhibit under history/ and explains the result.
 //
 //   npm run first-slice    (history/first-slice: Listing 1.1 and its tests)
-//   npm run mirror-test    (history/mirror-test: Listing 8.1 and its test)
 //
 // Each exhibit holds defective code from the story, the tests that were
 // generated from that code (*.test.ts), and tests derived from the requirement
@@ -29,15 +28,6 @@ const EXHIBITS: Record<string, { title: string; lesson: string[] }> = {
       "(REQ-ING-001, REQ-ING-003). The first slice never reads hasMore.",
       "Compare history/stop-sketch/handler.ts (Listing 2.1) and the rebuilt services/ingestion/handler.ts, which passes the",
       "same requirements in `npm test`.",
-    ],
-  },
-  "mirror-test": {
-    title: "The mirror test (Chapter 8, Listing 8.1)",
-    lesson: [
-      "The generated test asserts 57 because 57 is what the function returned",
-      "when the test was written. The requirement says the provider rounds each",
-      "fee to the nearest cent: 57.71 cents is 58 (REQ-MAT-010).",
-      "Compare services/matching/fees.ts, the corrected function, and its test.",
     ],
   },
 };

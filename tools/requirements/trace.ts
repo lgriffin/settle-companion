@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
 // Folders the trusted suite does not run, so their tests do not count.
 // This file's own tests are skipped too: they cite made-up ids on purpose.
-const SKIP = ["node_modules", "history", ".stryker-tmp", "reports", ".git"];
+const SKIP = ["node_modules", "history", "reports", ".git"];
 const OWN_TEST = join("tools", "requirements", "trace-core.test.ts");
 
 // Every file under `dir` whose name ends with `suffix`.

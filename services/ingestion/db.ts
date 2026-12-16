@@ -23,7 +23,7 @@ export class InMemoryStore {
     return this.byPayout.get(payoutId)?.transactions();
   }
 
-  // Hands a stored payout on in the type normalizePayout accepts. It is the
+  // Hands a stored payout on as a CompleteReport. It is the
   // same report that was stored, not one rebuilt from loose transactions.
   completeReportFor(payoutId: string): CompleteReport | undefined {
     return this.byPayout.get(payoutId);
