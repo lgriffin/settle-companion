@@ -99,7 +99,7 @@ Listings that are prompts, SQL, JSON or outlines are not in this repository.
 | 1 | Listing 1.1: `history/first-slice/handler.ts` | `npm run first-slice` |
 | 2 | Listing 2.1: `history/stop-sketch/handler.ts`. Listing 2.4: `.github/pull_request_template.md` | `npx vitest run --config history/vitest.config.ts history/stop-sketch` |
 | 3 | Listing 3.1: `governance/agents.yaml`. Listing 3.2: `governance/checks/agent-boundary.ts`. Listing 3.3: `governance/checks/seeded-failure.test.ts`. Listing 3.4: `governance/checks/dependency-route.ts` | `npx vitest run governance` |
-| 4 | Listing 4.1: `governance/constraints.md`. Listing 4.2: `tools/requirements/validate-story.ts`. Listing 4.3: `tools/requirements/discovery-report.ts`. Also `requirements/*.md` | `npm run trace` |
+| 4 | Listing 4.1: `governance/constraints.md`. Listing 4.2: `tools/requirements/validate-story.ts`. Listing 4.3: `tools/requirements/discovery-report.ts`. Also `requirements/*.md`, and the hundred stories of Section 4.1: `history/hundred-stories/stories.md` | `npm run trace`, `npx vitest run --config history/vitest.config.ts history/hundred-stories` |
 | 5 | Listing 5.1: `docs/adr/0001-three-services-one-database.md`. Listing 5.2: `governance/design-constraints.yaml`. Listing 5.3: `governance/checks/design-gate.ts`. Listing 5.4: `governance/checks/review-trigger.ts` | `npx vitest run governance` |
 | 6 | Listing 6.3: `services/matching/allocate.ts`. Listing 6.4: `services/matching/matcher.ts` | `npx vitest run services/matching` |
 | 7 | Listing 7.1: `services/dashboard/auth/route-guard.test.ts`. Listing 7.2: `governance/review-tiers.yaml`. Listing 7.3: `governance/checks/classify.ts`. Listing 7.4: `services/matching/settled-total.ts` | `npx vitest run services/dashboard governance` |
