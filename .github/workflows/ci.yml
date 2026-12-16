@@ -1,0 +1,21 @@
+# The trusted job: its failure blocks a merge (Chapter 8, Listing 8.4).
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # Install dependencies at their pinned versions.
+      - run: npm ci
+      # Type check, unit and property tests, scenarios, and the trace check.
+      - run: npm run verify

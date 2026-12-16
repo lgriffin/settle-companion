@@ -1,0 +1,29 @@
+# governance/scope.yaml
+# Read by the pipeline's scope gate and by tools/flow. Changed only by a
+# pull request that James approves. It narrows governance/agents.yaml for
+# one task and never widens it: a path must pass both files.
+flow:
+  max_open_agent_prs: 4
+  main_min_success_rate: 0.90
+  main_window_hours: 48
+
+agents:
+  settle-coding-agent:
+    allowed:
+      - "services/<component>/**"   # the one component named in the task
+    denied:                         # denied wins over allowed
+      - "governance/**"
+      - ".github/**"                # the CI system's own files
+      - "deploy/**"
+      - "migrations/**"
+      - "packages/money/**"
+      - "**/package.json"
+      - "**/package-lock.json"
+
+  dependency-update-agent:          # the one named exception
+    allowed:
+      - "**/package.json"
+      - "**/package-lock.json"
+
+on_violation: block                 # the pull request cannot merge
+notify: task_owner                  # the person who gave the agent the task

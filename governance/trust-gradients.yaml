@@ -1,0 +1,32 @@
+# governance/trust-gradients.yaml
+# Plain policy file read by the team's own scripts. No agent may write to governance/.
+version: "2027-11-22"
+approved_by: james
+rationale: >
+  Agents now hand work to agents. On Thursday, November 18, a reserve story went from
+  brief to green pull request with no person reading the acceptance criteria.
+  Adds a human checkpoint on the first handoff and narrows the fast lane.
+
+attention_thresholds:            # questions for the Monday flow review, not targets
+  rework_rate_above: 0.20
+  defect_escape_rate: "double its average for the previous three months"
+
+agents:
+  settle-coding-agent:
+    owner: sarah
+    phase: established           # initial, established, trusted or mature
+    may: "open pull requests in services/**; never merge"
+  settle-review-agent:
+    owner: priya
+    phase: established
+    may: "approve Tier 2 changes of 50 lines or fewer off the money paths; otherwise advisory"
+  # entries for the other agents are omitted here
+
+handoffs:
+  requirements_to_coding:
+    artifact: "stories, criteria, requirement ids and listed assumptions, attached to the pull request"
+    checkpoint: "elena confirms the criteria when the story touches money"
+    otherwise: "coding agent may start; elena samples five stories a week"
+    review_on: "2028-02-21"
+  fast_lane:
+    excludes: "any story that touches money"

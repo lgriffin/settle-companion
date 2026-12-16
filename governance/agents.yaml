@@ -1,0 +1,35 @@
+# governance/agents.yaml
+agents:
+  - name: settle-coding-agent
+    constraint_owner: sarah
+    may_open_pull_requests: true
+    may_merge: false
+    may_write:
+      - "services/**"
+    never_write:                  # exclusions win over may_write
+      - "packages/money/**"
+      - "migrations/**"
+      - "deploy/**"
+      - "governance/**"
+      - ".github/**"
+    may_add_dependencies: false   # package files belong to the dependency-update agent
+    max_files_per_pull_request: 5
+    max_lines_per_pull_request: 200
+    size_limit_waiver:
+      label: refactor             # a larger change needs this label
+      approved_by: sarah          # and the constraint owner's approval
+    human_review: required
+
+  # Not shown in Listing 3.1. Section 3.6 keeps the data that Listing 3.4's
+  # DependencyPolicy reads in this entry. The package names are invented: the
+  # book names the exclusion zones only by kind (the decimal arithmetic
+  # library, the provider client, cryptography libraries).
+  - name: dependency-update-agent
+    constraint_owner: priya
+    human_review: required        # the Initial phase, apart from the exception below
+    exclusion_zones:              # issue only: a person makes the change
+      - example-decimal
+      - example-provider-client
+      - example-crypto
+    exception_signed_by: james    # patch updates to build and test tooling
+    exception_review_by: "2026-06-18"
