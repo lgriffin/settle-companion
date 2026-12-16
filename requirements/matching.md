@@ -38,7 +38,7 @@ leave open, its source line says so.
 ### REQ-MAT-006
 - Pattern: Unwanted behavior
 - Requirement: If a payout, one of its transactions, or an invoice a transaction names is in a different currency from the others, then the matching engine shall raise a currency mismatch error and shall not convert any amount.
-- Source: Chapter 6, Section 6.4 ("A payout and its invoices share one currency. Throw CurrencyMismatchError otherwise. Fee allocation never converts."). The one conversion in Settle is the settled total of REQ-MAT-011.
+- Source: Chapter 6, Section 6.4 ("A payout and its invoices share one currency. Throw CurrencyMismatchError otherwise. Fee allocation never converts.").
 - Owner: Elena
 
 ### REQ-MAT-007
@@ -57,16 +57,4 @@ leave open, its source line says so.
 - Pattern: Event-driven
 - Requirement: When a refund or chargeback names an invoice whose sale is in the same payout, the matching engine shall reduce that invoice's allocation by the amount taken back.
 - Source: Chapter 4, Section 4.4 (the worked example: "the refund is shown against its original sale"); constraint C-05.
-- Owner: Elena
-
-### REQ-MAT-010
-- Pattern: Ubiquitous
-- Requirement: The matching engine shall calculate the provider's expected fee on a transaction as the percentage fee rounded to the nearest cent.
-- Source: The provider's fee rule; Chapter 8, Section 8.1 (the 57 and 58 cents of Listing 8.1).
-- Owner: Elena
-
-### REQ-MAT-011
-- Pattern: Optional feature
-- Requirement: Where a payout settles in a currency different from its transactions, the matching engine shall calculate the settled total by adding the transaction amounts, converting the sum once at the rate the provider's payout report states, and rounding once.
-- Source: The provider's integration guide (conversion once per payout); Chapter 7, Section 7.4 and Listing 7.4.
 - Owner: Elena

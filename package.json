@@ -2,7 +2,7 @@
   "name": "settle-companion",
   "version": "1.0.0",
   "private": true,
-  "description": "Companion code for The Agentic SDLC: a minimum working version of Settle, with its requirements, scenarios, tests and governance checks.",
+  "description": "Companion code for The Agentic SDLC, Chapters 1 to 4: Settle's early code, requirements, scenarios and governance checks.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -16,17 +16,11 @@
     "bdd": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js",
     "trace": "tsx tools/requirements/trace.ts",
     "verify": "npm run typecheck && npm test && npm run bdd && npm run trace",
-    "demo": "tsx demo/run.ts",
-    "first-slice": "tsx tools/history/show.ts first-slice",
-    "mirror-test": "tsx tools/history/show.ts mirror-test",
-    "mutation": "stryker run"
+    "first-slice": "tsx tools/history/show.ts first-slice"
   },
   "devDependencies": {
     "@cucumber/cucumber": "13.3.0",
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/vitest-runner": "10.1.1",
     "@types/node": "24.19.4",
-    "fast-check": "4.11.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vitest": "5.1.2",

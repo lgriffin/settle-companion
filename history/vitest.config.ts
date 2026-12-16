@@ -1,5 +1,5 @@
 // Runs the exhibits under history/. Used only by tools/history/show.ts
-// (`npm run first-slice` and `npm run mirror-test`), never by `npm test`.
+// (`npm run first-slice`), never by `npm test`.
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
